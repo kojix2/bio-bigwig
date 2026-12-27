@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "bigwig/version"
-require_relative "bigwig/bigwigext"
+require "bio/bigwig/bigwigext"
 
 module Bio
   # BigWig/BigBed file reader for Ruby
