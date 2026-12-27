@@ -1,13 +1,11 @@
 require "mkmf"
 
-# check curl
-have_library("curl", "curl_easy_init")
-have_library("z", "uncompress", "zlib.h")
-have_header("libbigwig/bigWig.h")
+abort "libcurl headers and library are required" unless have_header("curl/curl.h") &&
+                                                        have_library("curl", "curl_easy_init", "curl/curl.h")
+abort "zlib headers and library are required" unless have_header("zlib.h") &&
+                                                     have_library("z", "uncompress", "zlib.h")
 
-$srcs = Dir.glob("libBigWig/*.c", base: __dir__)
-           .map { |src| File.expand_path(src, __dir__) }
-           .unshift(File.expand_path("bigwigext.c", __dir__))
-$objs = $srcs.map { |src| src.gsub(/\.c\z/, ".o") }
+$VPATH << "$(srcdir)/libBigWig"
+$srcs = ["bigwigext.c", *Dir.glob("libBigWig/*.c", base: __dir__)]
 
 create_makefile("bio/bigwig/bigwigext")

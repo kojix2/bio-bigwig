@@ -17,6 +17,9 @@ Ruby wrapper to [libBigWig](https://github.com/dpryan79/libBigWig) compatible wi
 gem install bio-bigwig
 ```
 
+On Windows, use [RubyInstaller with Devkit](https://rubyinstaller.org/downloads/).
+RubyInstaller installs the required MSYS2 packages for libcurl and zlib during gem installation.
+
 ## Usage
 
 [bigWig Track Format](https://genome.ucsc.edu/goldenPath/help/bigWig.html)

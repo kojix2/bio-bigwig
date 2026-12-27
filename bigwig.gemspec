@@ -19,6 +19,7 @@ Gem::Specification.new do |spec|
   spec.homepage      = "https://github.com/kojix2/bio-bigwig"
   spec.license       = "MIT"
   spec.required_ruby_version = ">= 2.7.0"
+  spec.metadata["msys2_mingw_dependencies"] = "curl zlib"
 
   spec.files         = Dir["*.{md,txt}",
                            "lib/**/*rb",

@@ -25,3 +25,14 @@ jobs:
           mingw: curl zlib
       - run: bundle exec rake compile
       - run: bundle exec rake test
+      - name: Install and verify the packaged gem on Windows
+        if: runner.os == 'Windows'
+        run: |
+          $env:GEM_HOME = Join-Path $env:RUNNER_TEMP 'installed gems'
+          $env:GEM_PATH = $env:GEM_HOME
+          $gemFile = Join-Path $env:RUNNER_TEMP 'bio-bigwig.gem'
+          gem build bigwig.gemspec --output "$gemFile"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          gem install --local --no-document "$gemFile"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ruby -rbio/bigwig -e 'Bio::BigWig.open(ARGV.fetch(0)) { |file| abort unless file.is_bigwig? }' test/fixtures/test.bw
